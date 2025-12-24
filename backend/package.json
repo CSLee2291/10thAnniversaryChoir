@@ -1,0 +1,26 @@
+{
+  "name": "concert-memorial-backend",
+  "version": "1.0.0",
+  "description": "Backend server for 東吳校友弦誦合唱團 10週年音樂會紀念網站",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "init-db": "node -e \"require('./config/database').initDatabase()\""
+  },
+  "keywords": ["concert", "memorial", "choir"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "better-sqlite3": "^9.2.2",
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.3.1",
+    "helmet": "^7.1.0",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

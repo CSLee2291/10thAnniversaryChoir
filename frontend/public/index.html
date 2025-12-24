@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading...</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;500;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-white">
+
+    <!-- Loader Screen -->
+    <div id="loader">
+        <div class="relative mb-6">
+            <div class="w-20 h-20 border-4 border-slate-800 border-t-amber-500 rounded-full animate-spin"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+                <i data-lucide="music" class="text-amber-500 h-8 w-8 animate-pulse"></i>
+            </div>
+        </div>
+        <h2 class="text-2xl font-serif text-amber-50 tracking-widest animate-pulse">弦誦拾光</h2>
+        <p class="text-slate-500 text-sm mt-2 tracking-wider">載入美好回憶中...</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <i data-lucide="music" class="text-amber-400 h-6 w-6"></i>
+                    <span class="serif text-xl font-bold tracking-widest text-amber-50">弦誦拾光</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#intro" class="hover:text-amber-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">序曲</a>
+                        <a href="#polish" class="hover:text-amber-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">磨礪</a>
+                        <a href="#gallery" class="hover:text-amber-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">綻放</a>
+                        <a href="#feedback" class="hover:text-amber-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">迴響</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="intro" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-40">
+            <img id="hero-bg-image" src="" alt="Concert Background"
+                 class="w-full h-full object-cover scale-105 animate-[pulse_10s_ease-in-out_infinite]"
+                 onerror="this.style.display='none'; this.parentElement.style.background='radial-gradient(circle at center, #334155 0%, #0f172a 100%)'">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent z-0"></div>
+
+        <div class="relative z-10 text-center max-w-4xl mx-auto px-4 fade-in-up">
+            <div class="mb-4 inline-block px-4 py-1 border border-amber-500/50 rounded-full bg-amber-900/20 backdrop-blur-sm text-amber-300 text-sm tracking-widest uppercase">
+                Est. 2015 - 2025
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 text-white leading-tight shadow-lg">
+                弦歌不輟 <span class="text-amber-400 block mt-2">誦詠拾載</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-300 font-light mb-10 max-w-2xl mx-auto">
+                <a id="hero-concert-name" href="#" target="_blank" class="hover:text-amber-400 transition-colors border-b border-transparent hover:border-amber-400/50" title="前往官網">東吳校友弦誦合唱團</a> 10 週年音樂會<br>
+                <span id="hero-concert-date" class="text-sm text-slate-400 mt-2 block">2025.12.21 中山堂</span>
+            </p>
+            <div class="flex justify-center gap-4">
+                <a href="#polish" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold py-3 px-8 rounded-full transition-all transform hover:scale-105 shadow-lg shadow-amber-500/20">
+                    回顧旅程
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-slate-500">
+            <i data-lucide="chevron-down" class="h-8 w-8"></i>
+        </div>
+    </section>
+
+    <!-- Section 1: The Polish (Behind the Scenes) -->
+    <section id="polish" class="py-24 bg-slate-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-amber-50 mb-4 serif">琢玉成器：幕後的堅持</h2>
+                <div class="w-24 h-1 bg-amber-500 mx-auto rounded-full"></div>
+                <p class="mt-4 text-slate-400 max-w-2xl mx-auto">
+                    台上一分鐘，台下十年功。從反覆修正的錄音，到雲紅老師手中揮動的魔法。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8 fade-in-up">
+                    <div class="bg-slate-800/50 p-8 rounded-2xl border border-amber-900/30 relative overflow-hidden group hover:border-amber-500/30 transition-colors shadow-lg">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <i data-lucide="mail-warning" class="h-24 w-24 text-amber-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-amber-200 mb-4 flex items-center gap-2">
+                            <i data-lucide="pen-tool" class="h-5 w-5"></i>
+                            來自指揮的一封家書
+                        </h3>
+                        <p class="text-slate-300 leading-relaxed italic mb-4 text-sm border-l-2 border-amber-500/50 pl-4">
+                            「前天練唱後，我整個背肌如鐵板貼附僵硬... 還有一週就演出，看到許多團員沒唱熟，那些眼神都讓我錯愕！我深深覺得自己領導無方... 甚至一度想離開練唱現場，理智瀕臨極限。」
+                        </p>
+                        <p class="text-slate-300 leading-relaxed text-sm">
+                            「合唱團是團體共創音樂藝術... 若是熟悉度參差，就是 1+1 < 2。請大家一定要每天多次自我練習，讓我們在剩下的三次練唱共創音樂，留下生命珍貴記憶。」
+                        </p>
+                        <div class="mt-6 flex justify-end">
+                            <span class="text-sm text-amber-500 font-medium">— 陳雲紅 (演出前一週)</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 bg-amber-900/30 rounded-full text-amber-400 shrink-0">
+                            <i data-lucide="wand-2" class="h-6 w-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-semibold text-white mb-2">團員的回應</h4>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                雖然過程煎熬，但正是這份對藝術不妥協的堅持，讓團員們繃緊神經，最終在台上與老師「一起呼吸」，成就了今天的演出。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative fade-in-up delay-200 group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-amber-600 to-purple-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+                    <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-800 border border-slate-700 shadow-2xl">
+                        <img id="polish-image" src="" alt="Conductor"
+                             class="w-full h-full object-cover object-[50%_25%] transition-transform duration-700 group-hover:scale-105"
+                             onerror="this.parentElement.innerHTML='<div class=\'img-placeholder w-full h-full flex flex-col items-center justify-center p-8 text-center\'><i data-lucide=\'mic-2\' class=\'h-16 w-16 mb-4 text-amber-500/50\'></i><span class=\'text-amber-100/50\'>指揮的神情<br>專注而動人</span></div>'">
+                    </div>
+                    <div class="absolute bottom-4 left-4 bg-black/60 backdrop-blur-sm px-4 py-2 rounded-lg border-l-4 border-amber-500">
+                        <p class="text-white text-sm font-medium">幕後：雲紅老師的雕琢</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: The Bloom (Gallery) -->
+    <section id="gallery" class="py-24 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 fade-in-up">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-2 serif">璀璨時刻</h2>
+                    <p class="text-slate-400">從古典到現代，從端莊到活潑</p>
+                </div>
+                <div class="hidden md:block pb-2">
+                    <span class="text-amber-500 text-sm tracking-widest uppercase">Gallery 2025</span>
+                </div>
+            </div>
+
+            <div id="gallery-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[200px]">
+                <!-- Gallery images will be dynamically loaded here by main.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Feedback (Interactive Cards) -->
+    <section id="feedback" class="py-24 bg-slate-900 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-amber-50 mb-4 serif">迴響與感動</h2>
+                <p class="text-slate-400">來自觀眾、親友與團員的真實心聲</p>
+            </div>
+
+            <!-- AI Feedback Generator -->
+            <div class="mb-16 fade-in-up bg-slate-800/50 border border-amber-500/30 rounded-xl p-6 max-w-2xl mx-auto relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-500"></div>
+                <div class="flex items-center gap-3 mb-4">
+                    <i data-lucide="sparkles" class="text-amber-400 h-6 w-6"></i>
+                    <h3 class="text-xl font-bold text-amber-50">不知道該說什麼嗎？</h3>
+                </div>
+                <p class="text-slate-300 mb-4 text-sm">輸入幾個關鍵字（例如：感動、指揮很棒、歌曲動聽），讓 ✨ AI 幫你寫下最真摯的祝福！</p>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="ai-input" placeholder="輸入關鍵字..." class="flex-grow bg-slate-900 border border-slate-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:border-amber-500 transition-colors">
+                    <button onclick="generateReview()" id="ai-btn" class="bg-amber-600 hover:bg-amber-700 text-white font-bold py-2 px-6 rounded-lg transition-all flex items-center justify-center gap-2">
+                        <span>✨ 生成靈感</span>
+                    </button>
+                </div>
+                <p id="ai-error" class="text-red-400 text-sm mt-2 hidden"></p>
+            </div>
+
+            <div id="feedback-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <!-- Feedback cards will be dynamically loaded here by main.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex justify-center items-center gap-2 mb-6">
+                <i data-lucide="music" class="text-amber-500 h-8 w-8"></i>
+            </div>
+            <p class="text-slate-400 font-serif text-lg mb-4">
+                <a id="footer-choir-link" href="#" target="_blank" class="hover:text-amber-500 transition-colors" title="前往官網">東吳校友弦誦合唱團</a>
+            </p>
+            <p class="text-slate-600 text-sm">© 2025 10週年音樂會紀念. Designed with Music & Love.</p>
+            <p class="text-slate-600 text-xs mt-2">特別感謝：陳雲紅指揮、王宏琳伴奏、所有團員、以及每一位到場的聽眾。</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/api-client.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

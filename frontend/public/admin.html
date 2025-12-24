@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理後台 - 弦誦拾光</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;500;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-white bg-slate-950">
+
+    <!-- Top Navigation -->
+    <nav class="fixed w-full z-50 bg-slate-900 border-b border-slate-800 shadow-lg">
+        <div class="px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <i data-lucide="music" class="text-amber-400 h-6 w-6"></i>
+                <h1 class="text-xl font-serif text-amber-50">管理後台</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="/" target="_blank" class="text-sm text-slate-400 hover:text-amber-400 transition-colors flex items-center gap-1">
+                    <i data-lucide="external-link" class="h-4 w-4"></i>
+                    查看網站
+                </a>
+                <span id="admin-username" class="text-sm text-slate-400"></span>
+                <button onclick="handleLogout()" class="text-sm bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-lg transition-colors flex items-center gap-2">
+                    <i data-lucide="log-out" class="h-4 w-4"></i>
+                    登出
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-20 flex">
+        <!-- Sidebar -->
+        <aside class="fixed left-0 w-64 h-screen bg-slate-900 border-r border-slate-800 pt-4">
+            <nav class="px-4 space-y-2">
+                <button onclick="showTab('overview')" data-tab="overview" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-800 transition-colors">
+                    <i data-lucide="layout-dashboard" class="h-5 w-5"></i>
+                    <span>概覽</span>
+                </button>
+                <button onclick="showTab('config')" data-tab="config" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-800 transition-colors">
+                    <i data-lucide="settings" class="h-5 w-5"></i>
+                    <span>網站設定</span>
+                </button>
+                <button onclick="showTab('gallery')" data-tab="gallery" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-800 transition-colors">
+                    <i data-lucide="image" class="h-5 w-5"></i>
+                    <span>相簿管理</span>
+                </button>
+                <button onclick="showTab('feedbacks')" data-tab="feedbacks" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-800 transition-colors">
+                    <i data-lucide="message-square" class="h-5 w-5"></i>
+                    <span>回饋管理</span>
+                </button>
+                <button onclick="showTab('api')" data-tab="api" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-800 transition-colors">
+                    <i data-lucide="key" class="h-5 w-5"></i>
+                    <span>API 設定</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="ml-64 flex-1 p-8">
+            <!-- Overview Tab -->
+            <div id="tab-overview" class="tab-content hidden">
+                <h2 class="text-2xl font-serif text-white mb-6">概覽</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-slate-900 p-6 rounded-xl border border-slate-800">
+                        <div class="flex items-center justify-between mb-4">
+                            <i data-lucide="image" class="h-8 w-8 text-amber-500"></i>
+                            <span id="stats-images" class="text-3xl font-bold text-white">-</span>
+                        </div>
+                        <p class="text-slate-400 text-sm">相簿圖片</p>
+                    </div>
+                    <div class="bg-slate-900 p-6 rounded-xl border border-slate-800">
+                        <div class="flex items-center justify-between mb-4">
+                            <i data-lucide="message-square" class="h-8 w-8 text-amber-500"></i>
+                            <span id="stats-feedbacks" class="text-3xl font-bold text-white">-</span>
+                        </div>
+                        <p class="text-slate-400 text-sm">觀眾回饋</p>
+                    </div>
+                    <div class="bg-slate-900 p-6 rounded-xl border border-slate-800">
+                        <div class="flex items-center justify-between mb-4">
+                            <i data-lucide="key" class="h-8 w-8 text-amber-500"></i>
+                            <span id="stats-api" class="text-sm font-medium text-white">-</span>
+                        </div>
+                        <p class="text-slate-400 text-sm">AI API 狀態</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Config Tab -->
+            <div id="tab-config" class="tab-content hidden">
+                <h2 class="text-2xl font-serif text-white mb-6">網站設定</h2>
+                <form id="config-form" class="bg-slate-900 p-6 rounded-xl border border-slate-800 space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-slate-300 text-sm mb-2">網站標題</label>
+                            <input type="text" name="site_title" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-white focus:border-amber-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 text-sm mb-2">合唱團名稱</label>
+                            <input type="text" name="concert_name" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-white focus:border-amber-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 text-sm mb-2">音樂會日期</label>
+                            <input type="text" name="concert_date" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-white focus:border-amber-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 text-sm mb-2">音樂會地點</label>
+                            <input type="text" name="concert_location" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-white focus:border-amber-500 focus:outline-none">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-slate-300 text-sm mb-2">官方網站</label>
+                            <input type="url" name="official_site" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-white focus:border-amber-500 focus:outline-none">
+                        </div>
+                    </div>
+                    <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-6 py-2 rounded-lg transition-colors">
+                        儲存設定
+                    </button>
+                </form>
+            </div>
+
+            <!-- Gallery Tab -->
+            <div id="tab-gallery" class="tab-content hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-serif text-white">相簿管理</h2>
+                    <button onclick="showAddImageModal()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-4 py-2 rounded-lg transition-colors flex items-center gap-2">
+                        <i data-lucide="plus" class="h-4 w-4"></i>
+                        新增圖片
+                    </button>
+                </div>
+                <div id="gallery-list" class="space-y-4">
+                    <!-- Gallery items will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Feedbacks Tab -->
+            <div id="tab-feedbacks" class="tab-content hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-serif text-white">回饋管理</h2>
+                    <button onclick="showAddFeedbackModal()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-4 py-2 rounded-lg transition-colors flex items-center gap-2">
+                        <i data-lucide="plus" class="h-4 w-4"></i>
+                        新增回饋
+                    </button>
+                </div>
+                <div id="feedback-list" class="space-y-4">
+                    <!-- Feedback items will be loaded here -->
+                </div>
+            </div>
+
+            <!-- API Tab -->
+            <div id="tab-api" class="tab-content hidden">
+                <h2 class="text-2xl font-serif text-white mb-6">API 設定</h2>
+                <div class="bg-slate-900 p-6 rounded-xl border border-slate-800">
+                    <h3 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+                        <i data-lucide="key" class="h-5 w-5 text-amber-500"></i>
+                        Google Gemini API Key
+                    </h3>
+                    <div class="mb-4 p-4 bg-amber-900/10 border border-amber-500/20 rounded-lg">
+                        <p class="text-amber-300 text-sm flex items-start gap-2">
+                            <i data-lucide="info" class="h-4 w-4 mt-0.5"></i>
+                            <span>API Key 儲存於伺服器端，不會暴露給前端使用者。請至 <a href="https://aistudio.google.com/" target="_blank" class="underline hover:text-amber-200">Google AI Studio</a> 申請。</span>
+                        </p>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-slate-300 text-sm mb-2">目前狀態</label>
+                        <div id="api-status" class="flex items-center gap-2 text-slate-400">
+                            <i data-lucide="loader" class="h-4 w-4 animate-spin"></i>
+                            <span>檢查中...</span>
+                        </div>
+                    </div>
+                    <form id="api-form" class="space-y-4">
+                        <div>
+                            <label class="block text-slate-300 text-sm mb-2">API Key</label>
+                            <input type="password" id="api-key-input" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-white focus:border-amber-500 focus:outline-none" placeholder="輸入 API Key">
+                        </div>
+                        <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-6 py-2 rounded-lg transition-colors">
+                            儲存 API Key
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-24 right-8 z-50 space-y-2"></div>
+
+    <!-- Scripts -->
+    <script src="/js/api-client.js"></script>
+    <script src="/js/admin.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理後台登入 - 弦誦拾光</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;500;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-white">
+    <div class="min-h-screen bg-slate-900 flex items-center justify-center p-4">
+        <div class="max-w-md w-full bg-slate-800 p-8 rounded-2xl border border-amber-500/30 shadow-2xl">
+            <div class="text-center mb-8">
+                <div class="flex justify-center mb-4">
+                    <div class="p-4 bg-amber-500/10 rounded-full">
+                        <i data-lucide="lock" class="text-amber-500 h-12 w-12"></i>
+                    </div>
+                </div>
+                <h1 class="text-2xl font-serif text-amber-50 mb-2">管理後台登入</h1>
+                <p class="text-slate-400 text-sm">東吳校友弦誦合唱團 10週年音樂會紀念網站</p>
+            </div>
+
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label for="username" class="block text-slate-300 text-sm mb-2 font-medium">帳號</label>
+                    <input type="text" id="username" name="username" required
+                           class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition-all"
+                           placeholder="請輸入帳號">
+                </div>
+
+                <div>
+                    <label for="password" class="block text-slate-300 text-sm mb-2 font-medium">密碼</label>
+                    <input type="password" id="password" name="password" required
+                           class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition-all"
+                           placeholder="請輸入密碼">
+                </div>
+
+                <div id="error-message" class="hidden text-red-400 text-sm p-3 bg-red-900/20 border border-red-500/30 rounded-lg flex items-center gap-2">
+                    <i data-lucide="alert-circle" class="h-4 w-4"></i>
+                    <span id="error-text"></span>
+                </div>
+
+                <button type="submit" id="login-btn"
+                        class="w-full bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold py-3 rounded-lg transition-all transform hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2">
+                    <span>登入</span>
+                    <i data-lucide="log-in" class="h-4 w-4"></i>
+                </button>
+            </form>
+
+            <div class="mt-6 pt-6 border-t border-slate-700 text-center">
+                <a href="/" class="text-sm text-slate-400 hover:text-amber-400 transition-colors inline-flex items-center gap-1">
+                    <i data-lucide="arrow-left" class="h-3 w-3"></i>
+                    返回音樂會頁面
+                </a>
+            </div>
+
+            <div class="mt-4 p-3 bg-amber-900/10 border border-amber-500/20 rounded-lg">
+                <p class="text-amber-300 text-xs text-center">
+                    <i data-lucide="info" class="h-3 w-3 inline"></i>
+                    預設帳號：admin / admin123 (首次登入後請更改密碼)
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/api-client.js"></script>
+    <script src="/js/login.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

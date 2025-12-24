@@ -1,0 +1,196 @@
+/**
+ * Concert Memorial Website - Custom Styles
+ * 東吳校友弦誦合唱團 10週年音樂會紀念網站
+ *
+ * This file contains custom CSS extracted from the original HTML.
+ * Tailwind CSS utilities are loaded via CDN in the HTML.
+ */
+
+/* ============================================================================
+   Base Styles
+   ============================================================================ */
+
+body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background-color: #0f172a; /* Slate 900 */
+    color: #f8fafc;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .serif {
+    font-family: 'Noto Serif TC', serif;
+}
+
+.text-gold {
+    color: #fbbf24;
+}
+
+.bg-gold {
+    background-color: #fbbf24;
+}
+
+/* Smooth Scroll - Keep CSS behavior for non-JS context */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ============================================================================
+   Animations
+   ============================================================================ */
+
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px -5px rgba(251, 191, 36, 0.15);
+}
+
+/* ============================================================================
+   Custom Scrollbar
+   ============================================================================ */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #fbbf24;
+}
+
+/* ============================================================================
+   Image Fallback Styling
+   ============================================================================ */
+
+.img-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: #64748b;
+    font-family: 'Noto Serif TC', serif;
+}
+
+/* ============================================================================
+   Loader Styles
+   ============================================================================ */
+
+#loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: #0f172a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
+}
+
+#loader.hidden-loader {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* ============================================================================
+   AI Generator Styles
+   ============================================================================ */
+
+.ai-loading {
+    animation: pulse-border 2s infinite;
+}
+
+@keyframes pulse-border {
+    0% {
+        border-color: rgba(251, 191, 36, 0.4);
+        box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4);
+    }
+    70% {
+        border-color: rgba(251, 191, 36, 0);
+        box-shadow: 0 0 0 10px rgba(251, 191, 36, 0);
+    }
+    100% {
+        border-color: rgba(251, 191, 36, 0);
+        box-shadow: 0 0 0 0 rgba(251, 191, 36, 0);
+    }
+}
+
+/* ============================================================================
+   Admin Panel Specific Styles
+   ============================================================================ */
+
+.admin-sidebar {
+    transition: width 0.3s ease;
+}
+
+.admin-sidebar:hover {
+    width: 16rem;
+}
+
+.sortable-ghost {
+    opacity: 0.4;
+    background: #1e293b;
+}
+
+.sortable-drag {
+    opacity: 1;
+    cursor: move;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+}
+
+/* Toast notification */
+.toast {
+    animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.toast-exit {
+    animation: slideOutRight 0.3s ease-in;
+}
+
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
